@@ -317,6 +317,101 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/channel-partners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Partners */
+        get: operations["admin_partners_api_admin_channel_partners_get"];
+        put?: never;
+        /**
+         * Admin Create Partner
+         * @description Add a partner. The API key and webhook secret are shown only now.
+         */
+        post: operations["admin_create_partner_api_admin_channel_partners_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/channel-partners/{partner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Admin Update Partner */
+        patch: operations["admin_update_partner_api_admin_channel_partners__partner_id__patch"];
+        trace?: never;
+    };
+    "/api/admin/channel-partners/{partner_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Partner Events */
+        get: operations["admin_partner_events_api_admin_channel_partners__partner_id__events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/channel-partners/{partner_id}/rotate-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin Rotate Key
+         * @description New API key; the old one stops working at once.
+         */
+        post: operations["admin_rotate_key_api_admin_channel_partners__partner_id__rotate_key_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/channel-partners/{partner_id}/test-webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Admin Test Webhook
+         * @description Queue a 'ping' event to the partner's webhook address (sent within a minute).
+         */
+        post: operations["admin_test_webhook_api_admin_channel_partners__partner_id__test_webhook_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/claims": {
         parameters: {
             query?: never;
@@ -4694,6 +4789,63 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/listings/{listing_id}/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Host Channels */
+        get: operations["host_channels_api_listings__listing_id__channels_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/listings/{listing_id}/channels/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Host Connect Code
+         * @description A one-time code (30 minutes) to type into your channel manager to connect this home.
+         */
+        post: operations["host_connect_code_api_listings__listing_id__channels_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/listings/{listing_id}/channels/{partner_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Host Disconnect
+         * @description Disconnect a channel manager. Dates it closed open again.
+         */
+        delete: operations["host_disconnect_api_listings__listing_id__channels__partner_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/listings/{listing_id}/min-nights": {
         parameters: {
             query?: never;
@@ -4884,6 +5036,165 @@ export interface paths {
          *     Opens are counted, except by bots and by the team checking it.
          */
         get: operations["outreach_proposal_api_outreach_proposal__code__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Partner Connect
+         * @description Connect a listing with the one-time code its host made on Aangan Stay.
+         */
+        post: operations["partner_connect_api_partner_v1_connections_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Partner Listings
+         * @description Listings connected to you.
+         */
+        get: operations["partner_listings_api_partner_v1_listings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings/{listing_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Partner Listing */
+        get: operations["partner_listing_api_partner_v1_listings__listing_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings/{listing_id}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Partner Availability
+         * @description Busy date ranges (end exclusive). Defaults to the next 365 days; up to 3 years at once.
+         */
+        get: operations["partner_availability_api_partner_v1_listings__listing_id__availability_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings/{listing_id}/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Partner Blocks
+         * @description Set the dates you have closed for this listing (bookings on other channels, owner stays).
+         *     Send your full list every time: dates of yours not in it open again. Past dates are ignored.
+         */
+        put: operations["partner_blocks_api_partner_v1_listings__listing_id__blocks_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings/{listing_id}/bookings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Partner Bookings
+         * @description Aangan Stay bookings for this listing (dates and party size only; guest details stay with us).
+         *     Newest changes last; pass updated_since to page through changes.
+         */
+        get: operations["partner_bookings_api_partner_v1_listings__listing_id__bookings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/listings/{listing_id}/connection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Partner Disconnect
+         * @description Disconnect a listing. Dates you closed open again.
+         */
+        delete: operations["partner_disconnect_api_partner_v1_listings__listing_id__connection_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/v1/ping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Partner Ping
+         * @description Check your API key.
+         */
+        get: operations["partner_ping_api_partner_v1_ping_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5405,6 +5716,28 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** AdminEventOut */
+        AdminEventOut: {
+            /** Attempts */
+            attempts: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Id */
+            id: string;
+            /** Last Error */
+            last_error?: string | null;
+            /** Listing Id */
+            listing_id: string;
+            /** Sent At */
+            sent_at?: string | null;
+            /** Status */
+            status: string;
+            /** Type */
+            type: string;
+        };
         /**
          * AdminListingEdit
          * @description Everything a host can edit, plus what only the team changes: the kind of
@@ -5487,6 +5820,71 @@ export interface components {
             weekend_days?: number[] | null;
             /** Weekend Price Inr */
             weekend_price_inr?: number | null;
+        };
+        /** AdminPartnerCreate */
+        AdminPartnerCreate: {
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Name */
+            name: string;
+            /** Webhook Url */
+            webhook_url?: string | null;
+        };
+        /** AdminPartnerOut */
+        AdminPartnerOut: {
+            /** Active */
+            active: boolean;
+            /**
+             * Connections
+             * @default 0
+             */
+            connections: number;
+            /** Contact Email */
+            contact_email?: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Events Failed
+             * @default 0
+             */
+            events_failed: number;
+            /**
+             * Events Pending
+             * @default 0
+             */
+            events_pending: number;
+            /** Id */
+            id: string;
+            /** Key Prefix */
+            key_prefix: string;
+            /** Last Used At */
+            last_used_at?: string | null;
+            /** Name */
+            name: string;
+            /** Webhook Url */
+            webhook_url?: string | null;
+        };
+        /** AdminPartnerPatch */
+        AdminPartnerPatch: {
+            /** Active */
+            active?: boolean | null;
+            /** Contact Email */
+            contact_email?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Webhook Url */
+            webhook_url?: string | null;
+        };
+        /** AdminPartnerSecrets */
+        AdminPartnerSecrets: {
+            /** Api Key */
+            api_key?: string | null;
+            partner: components["schemas"]["AdminPartnerOut"];
+            /** Webhook Secret */
+            webhook_secret?: string | null;
         };
         /** AdminRefundRequest */
         AdminRefundRequest: {
@@ -5707,6 +6105,23 @@ export interface components {
              */
             start_date: string;
         };
+        /** AvailabilityOut */
+        AvailabilityOut: {
+            /** Busy */
+            busy: components["schemas"]["BusyRange"][];
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            /** Listing Id */
+            listing_id: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
         /** AvailabilityResponse */
         AvailabilityResponse: {
             /** Available */
@@ -5817,10 +6232,47 @@ export interface components {
              */
             start_date: string;
         };
+        /** BlockIn */
+        BlockIn: {
+            /**
+             * End Date
+             * Format: date
+             * @description Exclusive (the check-out day)
+             */
+            end_date: string;
+            /**
+             * Ref
+             * @description Your id for this block, e.g. your booking id
+             */
+            ref: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
         /** BlockList */
         BlockList: {
             /** Blocked Ids */
             blocked_ids: string[];
+        };
+        /** BlocksIn */
+        BlocksIn: {
+            /** Blocks */
+            blocks: components["schemas"]["BlockIn"][];
+        };
+        /** BlocksOut */
+        BlocksOut: {
+            /** Added */
+            added: number;
+            /** Blocks */
+            blocks: number;
+            /** Changed */
+            changed: number;
+            /** Conflicts */
+            conflicts: components["schemas"]["Conflict"][];
+            /** Removed */
+            removed: number;
         };
         /** Body_add_photo_api_intake__token__photos_post */
         Body_add_photo_api_intake__token__photos_post: {
@@ -6191,6 +6643,32 @@ export interface components {
              */
             retried: number;
         };
+        /** BusyRange */
+        BusyRange: {
+            /** Booking Id */
+            booking_id?: string | null;
+            /**
+             * End Date
+             * Format: date
+             * @description Exclusive (the check-out day)
+             */
+            end_date: string;
+            /**
+             * Ref
+             * @description Your ref, for dates you closed
+             */
+            ref?: string | null;
+            /**
+             * Source
+             * @description booking | host | calendar | partner | other_partner
+             */
+            source: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
         /** CalendarFeedCreate */
         CalendarFeedCreate: {
             /** Name */
@@ -6499,6 +6977,36 @@ export interface components {
              */
             comment: string;
         };
+        /** Conflict */
+        Conflict: {
+            /** Booking Id */
+            booking_id: string;
+            /** Ref */
+            ref: string;
+        };
+        /** ConnectCodeOut */
+        ConnectCodeOut: {
+            /** Code */
+            code: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** ConnectIn */
+        ConnectIn: {
+            /**
+             * Code
+             * @description The code the host made on Aangan Stay, e.g. K7QM-3XPD
+             */
+            code: string;
+            /**
+             * External Ref
+             * @description Your own id for this property
+             */
+            external_ref?: string | null;
+        };
         /** ConversationOut */
         ConversationOut: {
             /** Guest Id */
@@ -6659,6 +7167,25 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HostChannelsOut */
+        HostChannelsOut: {
+            /** Connections */
+            connections: components["schemas"]["HostConnection"][];
+        };
+        /** HostConnection */
+        HostConnection: {
+            /**
+             * Connected At
+             * Format: date-time
+             */
+            connected_at: string;
+            /** External Ref */
+            external_ref?: string | null;
+            /** Partner Id */
+            partner_id: string;
+            /** Partner Name */
+            partner_name: string;
         };
         /**
          * HostEarnings
@@ -8089,6 +8616,78 @@ export interface components {
             /** Pan */
             pan: string;
         };
+        /** PartnerBooking */
+        PartnerBooking: {
+            /** Created At */
+            created_at?: string | null;
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            /** Guests */
+            guests: number;
+            /** Id */
+            id: string;
+            /** Listing Id */
+            listing_id: string;
+            /** Nights */
+            nights: number;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /** Status */
+            status: string;
+            /** Updated At */
+            updated_at?: string | null;
+        };
+        /** PartnerListing */
+        PartnerListing: {
+            /** Area */
+            area: string;
+            /** Baths */
+            baths: number;
+            /** Bedrooms */
+            bedrooms: number;
+            /** Checkin Time */
+            checkin_time: string;
+            /** Checkout Time */
+            checkout_time: string;
+            /** City */
+            city: string;
+            /** Cleaning Fee Inr */
+            cleaning_fee_inr: number;
+            /** Connected At */
+            connected_at?: string | null;
+            /** External Ref */
+            external_ref?: string | null;
+            /** Id */
+            id: string;
+            /** Instant Book */
+            instant_book: boolean;
+            /** Max Guests */
+            max_guests: number;
+            /** Min Nights */
+            min_nights: number;
+            /** Price Inr */
+            price_inr: number;
+            /** Published */
+            published: boolean;
+            /** State Code */
+            state_code?: string | null;
+            /** Title */
+            title: string;
+            /** Type */
+            type: string;
+            /** Url */
+            url: string;
+            /** Weekend Days */
+            weekend_days?: number[] | null;
+            /** Weekend Price Inr */
+            weekend_price_inr?: number | null;
+        };
         /** PasswordLogin */
         PasswordLogin: {
             /**
@@ -8259,6 +8858,15 @@ export interface components {
         PhotoRef: {
             /** Url */
             url: string;
+        };
+        /** PingOut */
+        PingOut: {
+            /** Connected Listings */
+            connected_listings: number;
+            /** Name */
+            name: string;
+            /** Partner Id */
+            partner_id: string;
         };
         /** PolicyIn */
         PolicyIn: {
@@ -9243,6 +9851,8 @@ export interface components {
             id: number;
             /** Listing Id */
             listing_id: string;
+            /** Partner Id */
+            partner_id?: string | null;
             /** Reason */
             reason?: string | null;
             /**
@@ -10017,6 +10627,210 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_partners_api_admin_channel_partners_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPartnerOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_create_partner_api_admin_channel_partners_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminPartnerCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPartnerSecrets"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_update_partner_api_admin_channel_partners__partner_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                partner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminPartnerPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPartnerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_partner_events_api_admin_channel_partners__partner_id__events_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                partner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminEventOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_rotate_key_api_admin_channel_partners__partner_id__rotate_key_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                partner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPartnerSecrets"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_test_webhook_api_admin_channel_partners__partner_id__test_webhook_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                partner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminEventOut"];
                 };
             };
             /** @description Validation Error */
@@ -19058,6 +19872,104 @@ export interface operations {
             };
         };
     };
+    host_channels_api_listings__listing_id__channels_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostChannelsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    host_connect_code_api_listings__listing_id__channels_code_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectCodeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    host_disconnect_api_listings__listing_id__channels__partner_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+                partner_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     set_min_nights_api_listings__listing_id__min_nights_patch: {
         parameters: {
             query?: never;
@@ -19439,6 +20351,276 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_connect_api_partner_v1_connections_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerListing"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_listings_api_partner_v1_listings_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerListing"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_listing_api_partner_v1_listings__listing_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerListing"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_availability_api_partner_v1_listings__listing_id__availability_get: {
+        parameters: {
+            query?: {
+                start_date?: string | null;
+                end_date?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AvailabilityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_blocks_api_partner_v1_listings__listing_id__blocks_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BlocksIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BlocksOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_bookings_api_partner_v1_listings__listing_id__bookings_get: {
+        parameters: {
+            query?: {
+                updated_since?: string | null;
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerBooking"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_disconnect_api_partner_v1_listings__listing_id__connection_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_ping_api_partner_v1_ping_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PingOut"];
                 };
             };
             /** @description Validation Error */

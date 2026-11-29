@@ -305,6 +305,9 @@ export interface CalendarFeed {
   event_count: number; conflict_count: number;
 }
 export interface CalendarSync { export_url: string; feeds: CalendarFeed[] }
+/** Channel managers (Homeyhuts…) connected over the partner API (components/ChannelManagers.tsx). */
+export interface ChannelConnection { partner_id: string; partner_name: string; external_ref: string | null; connected_at: string }
+export interface ChannelConnectCode { code: string; expires_at: string }
 
 export interface ListingFull extends ListingCard {
   /** Meal plans a guest can choose, cheapest first; [] = room only, no choice. */
