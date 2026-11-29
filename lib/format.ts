@@ -64,8 +64,8 @@ export function imageVariantUrl(url: string, size: "thumb" | "medium" | "large")
 export const HOST_FEE_PCT = 15.5;
 export const HOST_FEE_DIRECT_PCT = 8;
 /** Launch offer (backend services/launch_offer.py): half the 15.5% fee on a
- *  host's first booking, first 100 hosts, bookings made up to 31 March 2027. */
-export const LAUNCH_OFFER = { hosts: 100, pct: HOST_FEE_PCT / 2, endsISO: "2027-03-31", ends: "31 March 2027" };
+ *  host's first booking, first 100 hosts, bookings made up to 31 December 2026. */
+export const LAUNCH_OFFER = { hosts: 100, pct: HOST_FEE_PCT / 2, endsISO: "2026-12-31", ends: "31 December 2026" };
 /** Is the launch offer still open (India date)? */
 export function launchOfferOpen(now: Date = new Date()): boolean {
   const ist = new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10);
