@@ -66,6 +66,11 @@ export function ChannelManagers({ listingId }: { listingId: string }) {
               Connected {new Date(c.connected_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
               {c.external_ref ? ` · their ID ${c.external_ref}` : ""}
             </Text>
+            {!!c.priced_nights && (
+              <Text style={styles.priced}>
+                Sets your price for {c.priced_nights} upcoming night{c.priced_nights === 1 ? "" : "s"}. Change those prices there.
+              </Text>
+            )}
           </View>
           <TouchableOpacity onPress={() => setConfirm(c)} disabled={busy !== null} hitSlop={8}>
             <Text style={styles.disconnect}>Disconnect</Text>
@@ -87,8 +92,8 @@ export function ChannelManagers({ listingId }: { listingId: string }) {
       )}
 
       <Text style={[styles.small, { marginTop: 8 }]}>
-        Your channel manager can see this home's details, booked dates and party sizes, never guests' names or
-        contact details.{" "}
+        Your channel manager can see this home's details, prices, booked dates and party sizes, never guests' names
+        or contact details. It can close dates and set prices and minimum stays; disconnecting undoes both.{" "}
         <Text style={{ textDecorationLine: "underline" }} onPress={() => Linking.openURL(`${WEB_BASE}/partners/api`)}>
           Partner API docs
         </Text>
@@ -118,6 +123,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderColor: Colors.edge, borderRadius: Radius.sm, padding: 10, marginTop: 4 },
   name: { fontSize: 14, fontWeight: "700", color: Colors.charcoal },
   meta: { fontSize: 12, color: Colors.charcoal3 },
+  priced: { fontSize: 12, color: Colors.charcoal2, marginTop: 2 },
   disconnect: { fontSize: 12, fontWeight: "800", color: Colors.error },
   btn: { alignSelf: "flex-start", paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, backgroundColor: Colors.charcoal, marginTop: 6 },
   btnText: { fontSize: 13, fontWeight: "800", color: Colors.paper },

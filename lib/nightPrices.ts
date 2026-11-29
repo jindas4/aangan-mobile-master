@@ -41,6 +41,8 @@ export interface NightPricing {
   weekend_price_inr?: number | null;
   weekend_days?: number[] | null;
   price_periods?: PricePeriod[] | null;
+  /** Prices a channel manager set (end inclusive); they win over price_periods. */
+  partner_price_periods?: { start_date: string; end_date: string; price_inr: number; min_nights?: number | null }[] | null;
 }
 
 export const DEFAULT_WEEKEND_DAYS = [4, 5];          // Friday and Saturday nights
@@ -65,11 +67,14 @@ export function addDays(iso: string, n: number): string {
 }
 
 export function hasNightPrices(l: NightPricing): boolean {
-  return !!l.weekend_price_inr || !!(l.price_periods && l.price_periods.length);
+  return !!l.weekend_price_inr || !!(l.price_periods && l.price_periods.length)
+    || !!(l.partner_price_periods && l.partner_price_periods.length);
 }
 
 /** The price of the night starting on `iso`, and why. */
 export function nightPrice(l: NightPricing, iso: string): { price_inr: number; kind: "base" | "weekend" | "special"; label?: string } {
+  const managed = (l.partner_price_periods || []).find((p) => p.start_date <= iso && iso <= p.end_date);
+  if (managed) return { price_inr: managed.price_inr, kind: "special" };
   const special = (l.price_periods || []).find((p) => p.start_date <= iso && iso <= p.end_date);
   if (special) return { price_inr: special.price_inr, kind: "special", label: special.label };
   const days = l.weekend_days ?? DEFAULT_WEEKEND_DAYS;

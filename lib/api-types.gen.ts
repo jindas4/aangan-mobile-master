@@ -5183,6 +5183,31 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/partner/v1/listings/{listing_id}/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Partner Rates
+         * @description Each night's price (rupees, before GST) and minimum stay. Defaults to the next 90 days; up to 400 at once.
+         */
+        get: operations["partner_rates_api_partner_v1_listings__listing_id__rates_get"];
+        /**
+         * Partner Set Rates
+         * @description Set your prices (and minimum stays) for this home. Send your full list every time: your
+         *     earlier prices not in it go, and those nights use the host's own prices again.
+         */
+        put: operations["partner_set_rates_api_partner_v1_listings__listing_id__rates_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/partner/v1/ping": {
         parameters: {
             query?: never;
@@ -7186,6 +7211,11 @@ export interface components {
             partner_id: string;
             /** Partner Name */
             partner_name: string;
+            /**
+             * Priced Nights
+             * @default 0
+             */
+            priced_nights: number;
         };
         /**
          * HostEarnings
@@ -7923,6 +7953,11 @@ export interface components {
              */
             min_nights: number;
             /**
+             * Partner Price Periods
+             * @default []
+             */
+            partner_price_periods: components["schemas"]["PartnerPricePeriodOut"][];
+            /**
              * Pet Friendly
              * @default false
              */
@@ -8307,6 +8342,11 @@ export interface components {
              */
             min_nights: number;
             /**
+             * Partner Price Periods
+             * @default []
+             */
+            partner_price_periods: components["schemas"]["PartnerPricePeriodOut"][];
+            /**
              * Pet Friendly
              * @default false
              */
@@ -8564,6 +8604,25 @@ export interface components {
             /** Rate Inr */
             rate_inr: number;
         };
+        /** NightRate */
+        NightRate: {
+            /**
+             * Date
+             * Format: date
+             */
+            date: string;
+            /** Min Nights */
+            min_nights: number;
+            /** Partner Id */
+            partner_id?: string | null;
+            /** Price Inr */
+            price_inr: number;
+            /**
+             * Source
+             * @description partner | host_special | weekend | base
+             */
+            source: string;
+        };
         /** NotifyRequest */
         NotifyRequest: {
             /** Message */
@@ -8687,6 +8746,26 @@ export interface components {
             weekend_days?: number[] | null;
             /** Weekend Price Inr */
             weekend_price_inr?: number | null;
+        };
+        /**
+         * PartnerPricePeriodOut
+         * @description A price a channel manager set for a run of nights (end inclusive); wins over price_periods.
+         */
+        PartnerPricePeriodOut: {
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            /** Min Nights */
+            min_nights?: number | null;
+            /** Price Inr */
+            price_inr: number;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
         };
         /** PasswordLogin */
         PasswordLogin: {
@@ -9359,6 +9438,77 @@ export interface components {
              * @default true
              */
             veg_kitchen: boolean;
+        };
+        /** RateIn */
+        RateIn: {
+            /**
+             * End Date
+             * Format: date
+             * @description Exclusive: the first night NOT at this price
+             */
+            end_date: string;
+            /**
+             * Min Nights
+             * @description Minimum stay for arrivals on these nights
+             */
+            min_nights?: number | null;
+            /**
+             * Price Inr
+             * @description Price per night in rupees, before GST
+             */
+            price_inr: number;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
+        /** RatesIn */
+        RatesIn: {
+            /**
+             * Base Price Inr
+             * @description Also set the home's base price per night
+             */
+            base_price_inr?: number | null;
+            /**
+             * Default Min Nights
+             * @description Also set the home's default minimum stay
+             */
+            default_min_nights?: number | null;
+            /** Rates */
+            rates: components["schemas"]["RateIn"][];
+        };
+        /** RatesOut */
+        RatesOut: {
+            /** Added */
+            added: number;
+            /** Base Price Inr */
+            base_price_inr: number;
+            /** Default Min Nights */
+            default_min_nights: number;
+            /** Nights */
+            nights: number;
+            /** Ranges */
+            ranges: number;
+            /** Removed */
+            removed: number;
+        };
+        /** RatesView */
+        RatesView: {
+            /**
+             * Currency
+             * @default INR
+             */
+            currency: string;
+            /** Listing Id */
+            listing_id: string;
+            /** Nights */
+            nights: components["schemas"]["NightRate"][];
+            /**
+             * Taxes Included
+             * @default false
+             */
+            taxes_included: boolean;
         };
         /** ReferralEventOut */
         ReferralEventOut: {
@@ -20591,6 +20741,79 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_rates_api_partner_v1_listings__listing_id__rates_get: {
+        parameters: {
+            query?: {
+                start_date?: string | null;
+                end_date?: string | null;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatesView"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    partner_set_rates_api_partner_v1_listings__listing_id__rates_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                listing_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RatesOut"];
+                };
             };
             /** @description Validation Error */
             422: {

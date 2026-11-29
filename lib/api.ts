@@ -306,7 +306,9 @@ export interface CalendarFeed {
 }
 export interface CalendarSync { export_url: string; feeds: CalendarFeed[] }
 /** Channel managers (Homeyhuts…) connected over the partner API (components/ChannelManagers.tsx). */
-export interface ChannelConnection { partner_id: string; partner_name: string; external_ref: string | null; connected_at: string }
+export interface ChannelConnection { partner_id: string; partner_name: string; external_ref: string | null; connected_at: string;
+  /** Upcoming nights whose price this channel manager sets. */
+  priced_nights?: number }
 export interface ChannelConnectCode { code: string; expires_at: string }
 
 export interface ListingFull extends ListingCard {
