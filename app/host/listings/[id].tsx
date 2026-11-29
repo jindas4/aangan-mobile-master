@@ -34,6 +34,7 @@ import { PhotoViewer } from "@/components/PhotoViewer";
 import { HostPhotosEditor } from "@/components/HostPhotosEditor";
 import { HostVideosEditor } from "@/components/VideoPicker";
 import { HostNightPrices } from "@/components/NightPricesEditor";
+import { CalendarSync } from "@/components/CalendarSync";
 import { roomLabel } from "@/lib/photoCategories";
 
 const W = Dimensions.get("window").width;
@@ -549,6 +550,8 @@ export default function ManageListingScreen() {
               )}
             </>
           )}
+
+          <CalendarSync listingId={listing.id} />
 
           {/* Bookings */}
           {bookings.length > 0 && (

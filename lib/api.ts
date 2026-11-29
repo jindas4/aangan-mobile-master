@@ -298,6 +298,14 @@ export interface MealPlanOption {
   rate_inr: number;
 }
 
+/** Calendar sync with other sites over iCal links (components/CalendarSync.tsx). */
+export interface CalendarFeed {
+  id: number; name: string; url: string; created_at: string;
+  last_synced_at: string | null; last_status: "ok" | "error" | null; last_error: string | null;
+  event_count: number; conflict_count: number;
+}
+export interface CalendarSync { export_url: string; feeds: CalendarFeed[] }
+
 export interface ListingFull extends ListingCard {
   /** Meal plans a guest can choose, cheapest first; [] = room only, no choice. */
   meal_options?: MealPlanOption[];
