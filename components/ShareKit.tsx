@@ -159,7 +159,8 @@ function GuestKit({ url, title, city, onClose }: { url: string; title: string; c
     <GlassSheet onClose={onClose} title="Bring your own guests">
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <Text style={kit.lead}>
-          A guest whose first visit is through your own link is charged to you at 8% instead of 15.5% — about half — on every booking they make with you.
+          A guest whose first visit is through your own link carries a lower fee for you, on every booking they make with you.{" "}
+          <Text style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => Linking.openURL(`${WEB_BASE}/fees`)}>See our fees</Text>
         </Text>
         <Text style={kit.step}>1 · MESSAGE PEOPLE WHO HAVE STAYED OR ENQUIRED BEFORE</Text>
         {guestMessages(title, city, url).map((m) => (

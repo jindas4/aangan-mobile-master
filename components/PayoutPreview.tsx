@@ -1,9 +1,10 @@
 // Shown under the price fields when a host creates or edits a listing: what
 // one booking pays them after Aangan Stay's fee, the GST on it and TDS.
 import { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Linking } from "react-native";
+import { WEB_BASE } from "@/lib/api";
 import { Colors, Radius } from "@/constants/Colors";
-import { inr, inr2, gstPct, hostPayoutEstimate, HOST_FEE_PCT, HOST_FEE_DIRECT_PCT, HostPayoutEstimate } from "@/lib/format";
+import { inr, inr2, gstPct, hostPayoutEstimate, HOST_FEE_DIRECT_PCT, HostPayoutEstimate } from "@/lib/format";
 
 const MAX_NIGHTS = 90;
 
@@ -23,7 +24,7 @@ function Column({ title, tag, e, highlight }: { title: string; tag: string; e: H
         </View>
       </View>
       {line("Your earnings", inr2(e.earnings))}
-      {line(`Aangan Stay fee (${e.feePct}%)`, `− ${inr2(e.fee)}`)}
+      {line("Aangan Stay fee", `− ${inr2(e.fee)}`)}
       {line("GST on the fee (18%)", `− ${inr2(e.feeGst)}`)}
       {line("TDS (0.1%, if it applies)", `− ${inr2(e.tds)}`)}
       <View style={styles.rule} />
@@ -56,16 +57,17 @@ export function PayoutPreview({ price, cleaning }: { price: number; cleaning: nu
           <Text style={styles.stepSign}>+</Text>
         </TouchableOpacity>
       </View>
-      <Column title="Guest finds you on Aangan Stay" tag={`${HOST_FEE_PCT}% fee`} e={m} />
-      <Column title="Guest books through your own link" tag={`${HOST_FEE_DIRECT_PCT}% fee · about half`} e={d} highlight />
+      <Column title="Guest finds you on Aangan Stay" tag="Standard fee" e={m} />
+      <Column title="Guest books through your own link" tag="Lower fee" e={d} highlight />
       <View style={styles.slogan}>
         <Text style={styles.sloganText}>
-          Bring your own guests, pay about half the fee. On this booking you keep {inr2(d.payout - m.payout)} more through your own link.
+          Bring your own guests and pay a lower fee. On this booking you keep {inr2(d.payout - m.payout)} more through your own link.
         </Text>
       </View>
       <Text style={styles.note}>
         The guest pays {inr(m.guestPays)} either way, including {gstPct(price, cleaning, nights)}% GST on the stay, and no service fee.
-        No TDS if you're an individual or HUF whose earnings through us this tax year are ₹5 lakh or less; above that it's income tax paid in your name, which you claim in your return.
+        No TDS if you're an individual or HUF whose earnings through us this tax year are ₹5 lakh or less; above that it's income tax paid in your name, which you claim in your return.{" "}
+        <Text style={{ textDecorationLine: "underline" }} accessibilityRole="link" onPress={() => Linking.openURL(`${WEB_BASE}/fees`)}>How our fees work</Text>
       </Text>
     </View>
   );

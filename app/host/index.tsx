@@ -87,11 +87,11 @@ export default function HostDashboardScreen() {
           <Text style={styles.pitchSub}>
             Every home on Aangan Stay gets a shareable page at aanganstay.com/p/your-home.{"\n"}
             Post it on WhatsApp, Instagram, anywhere.{"\n"}
-            Free to list — bring your own guests and pay about half the fee: 8% when the guest comes through your link, 15.5% when we bring them, plus 18% GST on the fee.
+            Free to list — you pay a fee only when you get a booking, and less when the guest comes through your own link.
           </Text>
           {launchOfferOpen() && (
             <Text style={{ marginTop: 12, fontSize: 13.5, fontWeight: "700", color: Colors.terra, textAlign: "center" }}>
-              Launch offer: our first {LAUNCH_OFFER.hosts} hosts pay {LAUNCH_OFFER.pct}% instead of 15.5% on their first booking. Until {LAUNCH_OFFER.ends}.
+              Launch offer: our first {LAUNCH_OFFER.hosts} hosts pay half the fee on their first booking. Until {LAUNCH_OFFER.ends}.
             </Text>
           )}
           <View style={styles.pitchFeatures}>
@@ -121,6 +121,10 @@ export default function HostDashboardScreen() {
           <Text style={{ fontSize: 13.5, fontWeight: "700", color: Colors.terra, textDecorationLine: "underline", textAlign: "center", marginTop: 14 }}
                 accessibilityRole="link" onPress={() => Linking.openURL(`${WEB_BASE}/host/payouts`)}>
             How and when you get paid, and who to contact
+          </Text>
+          <Text style={{ fontSize: 13.5, fontWeight: "700", color: Colors.terra, textDecorationLine: "underline", textAlign: "center", marginTop: 14 }}
+                accessibilityRole="link" onPress={() => Linking.openURL(`${WEB_BASE}/fees`)}>
+            Our fees, with an example
           </Text>
         </ScrollView>
       </SafeAreaView>
