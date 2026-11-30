@@ -3,10 +3,10 @@
 // app/host/listings/[id]/calendar/CalendarSync.tsx; server side is
 // backend/app/services/calendar_sync.py.
 import { useEffect, useState } from "react";
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, Share, ActivityIndicator } from "react-native";
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Share, ActivityIndicator, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { Ionicons } from "@expo/vector-icons";
-import { api, type CalendarFeed, type CalendarSync as SyncState } from "@/lib/api";
+import { api, WEB_BASE, type CalendarFeed, type CalendarSync as SyncState } from "@/lib/api";
 import { Colors, Radius } from "@/constants/Colors";
 import { ConfirmModal } from "@/components/ConfirmModal";
 
@@ -87,8 +87,12 @@ export function CalendarSync({ listingId }: { listingId: string }) {
       <Text style={styles.kicker}>CALENDAR SYNC</Text>
       <Text style={styles.title}>Listed on Airbnb, Agoda or Booking.com too?</Text>
       <Text style={styles.help}>
-        Connect their calendars so a booking on one site blocks the dates everywhere. Only booked dates are
-        shared, never prices or guest details.
+        Connect their calendars both ways: Aangan Stay bookings then block the dates on those sites, and their
+        bookings block the dates here. Only booked dates are shared, never prices or guest details.{" "}
+        <Text style={{ fontWeight: "700", textDecorationLine: "underline" }} accessibilityRole="link"
+              onPress={() => Linking.openURL(`${WEB_BASE}/host/guide/calendar-sync`)}>
+          Step-by-step guide
+        </Text>
       </Text>
 
       {error && <Text style={styles.err}>{error}</Text>}
@@ -169,7 +173,7 @@ export function CalendarSync({ listingId }: { listingId: string }) {
 
       <Text style={[styles.small, { marginTop: 10 }]}>
         Other sites read your Aangan Stay link on their own schedule, often every 1 to 4 hours, so a double booking is
-        still possible in that window. If one happens we'll email you straight away.
+        still possible in that window. If one happens we'll tell you straight away, in the app and by email.
       </Text>
 
       {confirm && (

@@ -7055,6 +7055,19 @@ export interface components {
              */
             unread_count: number;
         };
+        /** DateRange */
+        DateRange: {
+            /**
+             * End Date
+             * Format: date
+             */
+            end_date: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+        };
         /** DeletionRequestResp */
         DeletionRequestResp: {
             /**
@@ -8619,7 +8632,7 @@ export interface components {
             price_inr: number;
             /**
              * Source
-             * @description partner | host_special | weekend | base
+             * @description partner (yours) | other_partner | host_special | weekend | base
              */
             source: string;
         };
@@ -9488,6 +9501,11 @@ export interface components {
             default_min_nights: number;
             /** Nights */
             nights: number;
+            /**
+             * Overlaps Other Partner
+             * @description Nights another channel manager also prices (end exclusive). The price stored first applies there.
+             */
+            overlaps_other_partner?: components["schemas"]["DateRange"][];
             /** Ranges */
             ranges: number;
             /** Removed */

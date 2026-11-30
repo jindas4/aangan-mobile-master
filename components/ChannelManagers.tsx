@@ -93,7 +93,8 @@ export function ChannelManagers({ listingId }: { listingId: string }) {
 
       <Text style={[styles.small, { marginTop: 8 }]}>
         Your channel manager can see this home's details, prices, booked dates and party sizes, never guests' names
-        or contact details. It can close dates and set prices and minimum stays; disconnecting undoes both.{" "}
+        or contact details. It can close dates, set prices and minimum stays, and change your base price. Disconnecting
+        opens the dates it closed and removes its date prices; a base price or minimum stay it changed stays as it is.{" "}
         <Text style={{ textDecorationLine: "underline" }} onPress={() => Linking.openURL(`${WEB_BASE}/partners/api`)}>
           Partner API docs
         </Text>
