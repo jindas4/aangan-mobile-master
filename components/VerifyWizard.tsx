@@ -122,7 +122,7 @@ export function VerifyWizard() {
               {step.key === "phone" && <PhoneStepForm onDone={handleStepDone} />}
               {step.key === "email" && <EmailStepForm onDone={handleStepDone} />}
               {step.key === "aadhaar" && <AadhaarStepForm onDone={handleStepDone} />}
-              {step.key === "pan" && <PanStepForm onDone={handleStepDone} />}
+              {step.key === "pan" && <PanStepForm onDone={handleStepDone} checking={step.label === "Verify PAN"} />}
               {step.key === "payout" && <PayoutStepForm onDone={handleStepDone} change={step.done} />}
             </View>
           )}
@@ -209,7 +209,7 @@ export function StepBody({ step, onDone }: { step: VerifyStep; onDone: () => voi
       {step.key === "phone" && <PhoneStepForm onDone={onDone} />}
       {step.key === "email" && <EmailStepForm onDone={onDone} />}
       {step.key === "aadhaar" && <AadhaarStepForm onDone={onDone} />}
-      {step.key === "pan" && <PanStepForm onDone={onDone} />}
+      {step.key === "pan" && <PanStepForm onDone={onDone} checking={step.label === "Verify PAN"} />}
       {step.key === "payout" && <PayoutStepForm change={step.done} onDone={() => { setChanging(false); onDone(); }} />}
     </View>
   );
@@ -554,7 +554,9 @@ function AadhaarOtpStepForm({ onDone }: { onDone: () => void }) {
   );
 }
 
-function PanStepForm({ onDone }: { onDone: () => void }) {
+// checking: false while the automatic PAN check is switched off (Cashfree's
+// PAN API is down) — the PAN is then saved for the records without a check.
+function PanStepForm({ onDone, checking = true }: { onDone: () => void; checking?: boolean }) {
   const { user } = useAuth();
   const [pan, setPan] = useState("");
   const [name, setName] = useState(user?.name || "");
@@ -571,7 +573,7 @@ function PanStepForm({ onDone }: { onDone: () => void }) {
       await api("/api/kyc/pan", { method: "POST", body: { pan: pan.trim(), name: name.trim() } });
       onDone();
     } catch (e: any) {
-      setErr(e.message || "Could not verify PAN");
+      setErr(e.message || (checking ? "Could not verify PAN" : "Could not save PAN"));
     } finally {
       setBusy(false);
     }
@@ -595,11 +597,12 @@ function PanStepForm({ onDone }: { onDone: () => void }) {
         style={[styles.formInput, { marginTop: 10 }]}
       />
       <Text style={[styles.stepHint, { marginTop: 8 }]}>
-        Enter your full name as the Income Tax Department has it, including your surname. It's usually the
-        name on your Aadhaar, even if your PAN card shows a shorter one. We check it with the Department's records and keep only the last 4 characters and the kind of holder (individual, company…), which decides TDS. Payouts start once your PAN is verified.
+        {checking
+          ? "Enter your full name as the Income Tax Department has it, including your surname. It's usually the name on your Aadhaar, even if your PAN card shows a shorter one. We check it with the Department's records and keep only the last 4 characters and the kind of holder (individual, company…), which decides TDS. Payouts start once your PAN is verified."
+          : "Enter your full name as it appears on your PAN card. We keep your PAN securely for tax records; the kind of holder (individual, company…) decides TDS. Our team may check it against your documents."}
       </Text>
       {err && <Text style={styles.formError}>{err}</Text>}
-      <Button title={busy ? "Verifying…" : "Verify PAN"} onPress={submit} disabled={!validPan || !name.trim() || busy} loading={busy} full style={{ marginTop: 12 }} />
+      <Button title={busy ? (checking ? "Verifying…" : "Saving…") : (checking ? "Verify PAN" : "Save PAN")} onPress={submit} disabled={!validPan || !name.trim() || busy} loading={busy} full style={{ marginTop: 12 }} />
     </View>
   );
 }

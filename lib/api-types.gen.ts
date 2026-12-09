@@ -2688,6 +2688,29 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/users/{user_id}/pan/{action}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pan Decide
+         * @description Full admins, for PANs saved while the automatic check is off:
+         *     reveal   → the full PAN (each view is audited; the PAN is never logged)
+         *     approve  → mark it checked by hand against the host's documents
+         *     reject   → remove it; payouts wait (PAN hold) until the host adds another.
+         */
+        post: operations["pan_decide_api_admin_users__user_id__pan__action__post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/users/{user_id}/payout-method/{action}": {
         parameters: {
             query?: never;
@@ -8681,6 +8704,14 @@ export interface components {
             /** Phone */
             phone: string;
         };
+        /** PanDecision */
+        PanDecision: {
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
         /** PanSubmit */
         PanSubmit: {
             /** Name */
@@ -9975,6 +10006,8 @@ export interface components {
             is_field_agent?: boolean | null;
             /** Is Host */
             is_host?: boolean | null;
+            /** Name */
+            name?: string | null;
             /** Suspended */
             suspended?: boolean | null;
         };
@@ -15967,6 +16000,44 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pan_decide_api_admin_users__user_id__pan__action__post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                user_id: string;
+                action: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PanDecision"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
