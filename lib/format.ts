@@ -41,7 +41,8 @@ export function imageUrl(url: string): string {
 }
 
 // One of our uploads: …/images/<owner>/<id>.<ext>, with or without a signature after it.
-const UPLOAD_RE = /\/images\/(usr_[A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)\.[A-Za-z0-9]+(?:\?|$)/;
+// Photos from the host intake form live one folder deeper: …/images/intake/lead_<n>/<id>.<ext>.
+const UPLOAD_RE = /\/images\/(usr_[A-Za-z0-9_-]+|intake\/lead_[0-9]+)\/([A-Za-z0-9_-]+)\.[A-Za-z0-9]+(?:\?|$)/;
 
 /**
  * The address of a small copy of a listing photo — thumb (320 px), medium
