@@ -32,18 +32,22 @@ export default function HomeScreen() {
   const [banners, setBanners] = useState<CmsBanner[]>([]);
   const [collections, setCollections] = useState<CollectionWithItems[]>([]);
   const [stories, setStories] = useState<BlogCard[]>([]);
+  const [stayCount, setStayCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const fetchHome = useCallback(async () => {
-    const [listingsRes, bannersRes, collectionsRes, blogRes] = await Promise.all([
+    const [listingsRes, bannersRes, collectionsRes, blogRes, citiesRes] = await Promise.all([
       // Newest first, matching the website: rating-first ordering hid new homes.
       api<LC[]>("/api/listings?limit=12&sort=newest").catch(() => []),
       api<CmsBanner[]>("/api/cms/banners").catch(() => []),
       api<CmsCollection[]>("/api/cms/collections").catch(() => []),
       fetchPosts({ limit: 8 }).catch(() => null),
+      // How many homes guests can find: the per-city counts, added up.
+      api<{ count: number }[]>("/api/listings/cities").catch(() => []),
     ]);
     setListings(listingsRes);
+    setStayCount(citiesRes.reduce((sum, r) => sum + (r.count || 0), 0));
     setBanners(bannersRes);
     // Guests' stories only: host tips live in the blog's "For hosts" section.
     setStories((blogRes?.posts ?? []).filter((p) => p.category !== "host-tips").slice(0, 6));
@@ -151,6 +155,14 @@ export default function HomeScreen() {
               <ListingCardItem key={listing.id} listing={listing} />
             ))}
           </View>
+        )}
+
+        {/* The rail shows the newest 12; search lists them all, a page at a time. */}
+        {!loading && stayCount > listings.length && listings.length > 0 && (
+          <TouchableOpacity style={styles.seeAllStays} activeOpacity={0.8}
+                            onPress={() => router.push("/search")} accessibilityRole="button">
+            <Text style={styles.seeAllStaysText}>See all {stayCount} stays  →</Text>
+          </TouchableOpacity>
         )}
 
         {/* CMS collections */}
@@ -343,6 +355,11 @@ const styles = StyleSheet.create({
     letterSpacing: -0.3,
   },
   blogHead: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
+  seeAllStays: {
+    alignSelf: "center", marginTop: 20, paddingHorizontal: 22, paddingVertical: 12,
+    borderRadius: 999, borderWidth: 1.5, borderColor: Colors.charcoal,
+  },
+  seeAllStaysText: { fontFamily: Fonts.regular, fontSize: 14, fontWeight: "700", color: Colors.charcoal },
   seeAll: { fontFamily: Fonts.regular, fontSize: 13.5, fontWeight: "800", color: Colors.terraDeep, textDecorationLine: "underline" },
   blogRail: { marginTop: 16, marginHorizontal: -20 },
   blogRailContent: { paddingHorizontal: 20, gap: 16 },
