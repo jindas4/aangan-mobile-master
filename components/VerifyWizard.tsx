@@ -80,7 +80,7 @@ export function VerifyWizard() {
                 <Text style={styles.requiredText}>Confirm PAN</Text>
               </View>
             )}
-            {(step.required || step.key === "pan") && !step.done && (
+            {(step.required || step.key === "pan" || step.key === "payout") && !step.done && (
               <View style={styles.requiredBadge}>
                 <Text style={styles.requiredText}>{step.required ? "Required" : "For payouts"}</Text>
               </View>

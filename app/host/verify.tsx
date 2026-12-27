@@ -1,7 +1,7 @@
 // Host verification, one step per screen, like the new-listing flow
 // (app/host/new.tsx; same as the website's components/HostVerifyFlow.tsx).
-// Steps come from the server (phone, email, Aadhaar, PAN, payout), then GST and
-// a review. Steps don't depend on each other: any segment of the bar opens its
+// Steps come from the server (phone, email, Aadhaar, then payout and PAN, which
+// are only needed before a payout), with GST after the required ones, and a review. Steps don't depend on each other: any segment of the bar opens its
 // step, and a step can be left for later. Opens on the first one still to do.
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, KeyboardAvoidingView, Platform, ActivityIndicator } from "react-native";
@@ -20,10 +20,12 @@ const COPY: Record<string, { label: string; title: string; why: string }> = {
   email:   { label: "Email",   title: "Your email address",   why: "Booking confirmations, invoices and payout statements are sent here." },
   aadhaar: { label: "Aadhaar", title: "Verify your identity", why: "One Aadhaar check, so guests know a real, verified person is hosting them." },
   pan:     { label: "PAN",     title: "Your PAN",             why: "Not needed to publish, but we need it before we can pay you. It also decides how much TDS is deducted." },
-  payout:  { label: "Payout",  title: "Where we pay you",     why: "Your earnings from each stay go to this UPI ID or bank account." },
+  payout:  { label: "Payout",  title: "Where we pay you",     why: "Not needed to publish. Add your UPI ID or bank account before your first payout; your earnings go there." },
   gst:     { label: "GST",     title: "GST",                  why: "Two quick questions decide who invoices your guests. Most homestays are well under the limit, and then we take care of GST." },
   review:  { label: "Review",  title: "",                     why: "" },
 };
+
+const FOR_PAYOUTS = ["payout", "pan"];
 
 type Item = { key: string; required: boolean; done: boolean; step?: VerifyStep };
 
@@ -47,11 +49,14 @@ export default function HostVerifyScreen() {
 
   useEffect(() => { if (!user) router.replace("/login"); }, [user, router]);
 
+  // What's needed to publish comes first; payout details can wait.
+  const steps: Item[] = (status?.steps ?? []).map((s) => ({ key: s.key, required: s.required, step: s,
+    done: s.done && s.status !== "rejected" && s.status !== "confirm" }));
   const items: Item[] = status ? [
-    ...status.steps.map((s) => ({ key: s.key, required: s.required, step: s,
-      done: s.done && s.status !== "rejected" && s.status !== "confirm" })),
+    ...steps.filter((s) => s.required),
     // GST only once they're a host (as before): it's about their stays.
     ...(status.role === "host" ? [{ key: "gst", required: true, done: !!gstDone }] : []),
+    ...steps.filter((s) => !s.required),
     { key: "review", required: false, done: false },
   ] : [];
 
@@ -108,7 +113,7 @@ export default function HostVerifyScreen() {
           ) : (
             <View key={cur.key}>
               <Text style={styles.title}>{C.title}</Text>
-              {!cur.required && <Text style={styles.badge}>{cur.key === "pan" ? "NEEDED BEFORE PAYOUTS" : "OPTIONAL"}</Text>}
+              {!cur.required && <Text style={styles.badge}>{FOR_PAYOUTS.includes(cur.key) ? "NEEDED BEFORE PAYOUTS" : "OPTIONAL"}</Text>}
               <Text style={styles.why}>{C.why}</Text>
               {cur.key === "gst"
                 ? <HostGst embedded onStatus={setGstDone} />
@@ -135,12 +140,15 @@ export default function HostVerifyScreen() {
 
 function Review({ items, ready, onEdit }: { items: Item[]; ready: boolean; onEdit: (key: string) => void }) {
   const left = items.filter((i) => i.required && !i.done);
+  const toPay = items.filter((i) => FOR_PAYOUTS.includes(i.key) && !i.done);
   return (
     <View>
       <Text style={styles.title}>{ready ? "You're all set to publish" : "Almost there"}</Text>
       <Text style={styles.why}>
         {ready
-          ? "Every required step is done. You can come back any time to change your payout account or update GST."
+          ? toPay.length
+            ? `You can publish now. Before your first payout, add ${toPay.map((i) => (i.key === "pan" ? "your PAN" : "your UPI ID or bank account")).join(" and ")}.`
+            : "Every step is done. You can come back any time to change your payout account or update GST."
           : `${left.length} required step${left.length === 1 ? "" : "s"} left before your listings can go live: ${left.map((i) => COPY[i.key]?.label ?? i.key).join(", ")}.`}
       </Text>
       <View style={styles.card}>
@@ -155,7 +163,7 @@ function Review({ items, ready, onEdit }: { items: Item[]; ready: boolean; onEdi
                 <Text style={styles.rowTitle}>{COPY[it.key]?.title ?? it.key}</Text>
                 <Text style={styles.rowSub}>
                   {it.done ? (pending ? "Saved, pending our review" : it.step?.detail || "Done")
-                    : it.required ? "Required to publish" : it.key === "pan" ? "Needed before payouts" : "Optional"}
+                    : it.required ? "Required to publish" : FOR_PAYOUTS.includes(it.key) ? "Needed before payouts" : "Optional"}
                 </Text>
               </View>
               <Text style={styles.link}>{it.done ? "View" : "Start"}</Text>

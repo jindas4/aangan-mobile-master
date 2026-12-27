@@ -5,19 +5,30 @@ import { api } from "@/lib/api";
 import { Colors, Radius } from "@/constants/Colors";
 
 // Host dashboard nudges (same as the website's HostTaxNudges):
+//  - Verified, but no payout method or PAN yet → needed before a payout.
 //  - PAN verified before we kept its holder type → confirm it for the ₹5 lakh TDS exemption.
 //  - GST turnover answer is per tax year → asked again each April.
 export function HostTaxNudges() {
   const router = useRouter();
   const [panConfirm, setPanConfirm] = useState(false);
+  const [toPay, setToPay] = useState<string[]>([]);
   const [gst, setGst] = useState<{ turnover_current: boolean; fy_label: string; last_turnover_fy: string | null } | null>(null);
 
   useFocusEffect(useCallback(() => {
-    api<{ pan_confirm_needed?: boolean }>("/api/kyc").then((k) => setPanConfirm(!!k.pan_confirm_needed)).catch(() => {});
+    api<{ pan_confirm_needed?: boolean; status: string; pan_on_file: boolean; bank_on_file: boolean; upi_vpa: string | null }>("/api/kyc").then((k) => {
+      setPanConfirm(!!k.pan_confirm_needed);
+      // Hosts can publish without these, but can't be paid.
+      setToPay(k.status !== "verified" ? [] : [...(k.bank_on_file || k.upi_vpa ? [] : ["payout"]), ...(k.pan_on_file ? [] : ["pan"])]);
+    }).catch(() => {});
     api<{ turnover_current: boolean; fy_label: string; last_turnover_fy: string | null }>("/api/kyc/gst").then(setGst).catch(() => {});
   }, []));
 
   const items: { title: string; body: string; cta: string; step: string }[] = [];
+  if (toPay.length) items.push({
+    title: "Add your payout details",
+    body: `You can publish and take bookings now. We can't send your earnings until you add ${toPay.map((k) => (k === "pan" ? "your PAN" : "your UPI ID or bank account")).join(" and ")}.`,
+    cta: "Add details", step: toPay[0],
+  });
   if (panConfirm) items.push({
     title: "Confirm your PAN",
     body: "Enter it once more. If you're an individual or HUF, no TDS is deducted while your earnings through Aangan Stay this tax year are ₹5 lakh or less, including on payouts not sent yet.",
